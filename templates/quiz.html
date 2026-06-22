@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="text-align:center;">🧠 AI Quiz</h2>
+
+<p style="text-align:center;color:gray;">
+{{ questions|length }} Questions • Select one option per question
+</p>
+
+{% if submitted %}
+<div class="score-box">
+    <h2>Your Score: {{ score }}/{{ total }}</h2>
+
+    {% if score >= 3 %}
+        <p>✅ Level Completed! Next level unlocked.</p>
+        <a href="/course/{{ course_id }}">
+            <button class="dashboard-btn">Continue Learning</button>
+        </a>
+    {% else %}
+        <p>❌ Try Again to unlock next level.</p>
+    {% endif %}
+</div>
+{% endif %}
+
+<form method="POST">
+
+{% for q in questions %}
+{% set q_index = loop.index %}
+
+<div style="
+    background:white;
+    padding:20px;
+    margin:20px auto;
+    width:70%;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+">
+
+<p><b>Q{{ q_index }}. {{ q.question }}</b></p>
+
+{% for opt in q.options %}
+
+<label style="display:block;margin:8px 0;cursor:pointer;">
+
+<input type="radio"
+       name="q{{ q_index }}"
+       value="{{ opt[0] }}"
+       required
+       {% if submitted %}disabled{% endif %}>
+
+{{ opt }}
+
+</label>
+
+{% endfor %}
+
+</div>
+
+{% endfor %}
+
+<div style="text-align:center;">
+{% if not submitted %}
+<button type="submit"
+        style="padding:12px 25px;font-size:16px;">
+Submit Quiz
+</button>
+{% else %}
+<a href="/dashboard">
+<button type="button">Dashboard</button>
+</a>
+{% endif %}
+</div>
+
+</form>
+
+{% endblock %}

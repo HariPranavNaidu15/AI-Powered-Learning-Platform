@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+    <h1>🤖 AI Course Generator</h1>
+    <p>Create a complete course with levels automatically using AI.</p>
+
+    <form method="POST" class="ai-form">
+
+        <label>Course Name</label><br>
+
+        <input type="text"
+               name="course"
+               placeholder="Example: Data Structures, Physics, Machine Learning"
+               required>
+
+        <br><br>
+
+        <button type="submit" class="primary-btn">
+            🚀 Generate Course
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

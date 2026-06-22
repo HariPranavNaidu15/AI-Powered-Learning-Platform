@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="admin-wrapper">
+
+    <!-- HEADER -->
+    <div class="admin-header card">
+        <h1>⚙ Admin Dashboard</h1>
+
+        <div class="admin-actions">
+            <a href="/admin/ai_generate_course" class="btn success">
+                🤖 AI Generate Course
+            </a>
+        </div>
+    </div>
+
+
+    <!-- COURSES SECTION -->
+    <div class="card">
+        <h2>📚 Course Management</h2>
+
+        <div class="course-grid">
+        {% for c in courses %}
+            <div class="course-admin-card">
+
+                <h3>{{ c.title }}</h3>
+
+                <div class="course-actions">
+
+                    <a href="/admin/delete_course/{{c.id}}" 
+                       class="btn danger">
+                        Delete
+                    </a>
+                </div>
+
+            </div>
+        {% endfor %}
+        </div>
+    </div>
+
+
+    <!-- USERS SECTION -->
+    <div class="card">
+        <h2>👥 Users</h2>
+
+        <div class="user-list">
+        {% for u in users %}
+            <div class="user-row">
+
+                <div>
+                    <strong>{{ u.username }}</strong>
+                    <span class="role">{{ u.role }}</span>
+                </div>
+                <a href="/admin/student_progress" class="btn">
+📊 Student Progress
+</a>
+
+            </div>
+        {% endfor %}
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

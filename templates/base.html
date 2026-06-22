@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI LMS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+
+    <div class="logo">🎓 AI LMS</div>
+
+    {% if session.get("user_id") %}
+    <div class="nav-links">
+        <a href="/dashboard">🏠 Dashboard</a>
+        <a href="/courses">📚 Courses</a>
+        <a href="/doubt">🤖 AI Doubt</a>
+
+        {% if session.get("role") == "admin" %}
+            <a href="/admin">⚙ Admin</a>
+        {% endif %}
+
+        <a href="/logout" class="logout">🚪 Logout</a>
+
+        <button onclick="toggleDark()" class="mode-btn">🌙</button>
+    </div>
+    {% endif %}
+
+</nav>
+
+<!-- ===== PAGE CONTENT ===== -->
+<div class="page-container">
+    {% block content %}{% endblock %}
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const body = document.querySelector("body");
+
+    body.classList.add("page-enter");
+
+    document.querySelectorAll("a").forEach(link => {
+        if(link.hostname === window.location.hostname){
+            link.addEventListener("click", e => {
+                e.preventDefault();
+                body.classList.remove("page-enter");
+                body.classList.add("page-exit");
+
+                setTimeout(()=>{
+                    window.location = link.href;
+                },300);
+            });
+        }
+    });
+});
+</script>
+
+</body>
+</html>

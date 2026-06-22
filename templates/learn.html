@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="lms-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2 class="course-title">📘 Course</h2>
+
+        {% for i in range(1, total_levels + 1) %}
+
+            {% if i <= current_level %}
+            {% if i < current_level %}
+<a href="/previous_level/{{ course_id }}">
+{% endif %}
+            {% endif %}
+
+            <div class="level-item
+                {% if i == viewing_level %}active{% endif %}
+                {% if i > current_level %}locked{% endif %}">
+
+                Level {{ i }}
+                {% if i > current_level %} 🔒 {% endif %}
+            </div>
+
+            {% if i <= current_level %}
+            </a>
+            {% endif %}
+
+        {% endfor %}
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="lesson-area">
+
+        <!-- HEADER -->
+        <div class="lesson-header glass">
+
+            <h1>{{ topic }}</h1>
+
+            <div class="progress-bar">
+                <div class="progress-fill"
+                     style="width: {{ progress }}%">
+                </div>
+            </div>
+
+            <p class="progress-text">
+                {{ progress }}% Completed
+            </p>
+
+        </div>
+
+
+        <!-- LESSON CONTENT -->
+        <div class="lesson-content glass">
+
+            {{ content | safe }}
+
+        </div>
+
+
+<div class="lesson-nav">
+
+    {% if current_level > 1 %}
+    <a href="/previous_level/{{ course_id }}">
+        <button class="nav-btn">⬅ Previous</button>
+    </a>
+    {% endif %}
+
+    {% if viewing_level == current_level %}
+<a href="/quiz/{{ course_id }}">
+    <button class="nav-btn primary">
+        🧠 Take Quiz
+    </button>
+</a>
+    {% endif %}
+
+</div>
+
+    </main>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>🤖 AI Doubt Solver</h2>
+
+<form method="POST">
+    <input type="text" name="question"
+           placeholder="Ask any doubt..."
+           style="width:70%;padding:10px;" required>
+
+    <button type="submit">Ask AI</button>
+</form>
+
+<br>
+
+{% if question %}
+<h3>Your Question:</h3>
+<p>{{ question }}</p>
+{% endif %}
+
+{% if answer %}
+<h3>AI Answer:</h3>
+<div style="background:#f4f4f4;padding:15px;">
+<pre>{{ answer }}</pre>
+</div>
+{% endif %}
+
+<br>
+<a href="/dashboard">Back to Dashboard</a>
+
+{% endblock %}

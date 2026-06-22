@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Available Courses</h2>
+
+<form method="get">
+    <input type="text" name="search" placeholder="Search course">
+    <button type="submit">Search</button>
+</form>
+
+<br>
+
+{% for course in courses %}
+    <div>
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.description }}</p>
+        <a href="/enroll/{{ course.id }}">Enroll</a>
+    </div>
+    <hr>
+{% endfor %}
+
+<br>
+<a href="/dashboard">Back to Dashboard</a>
+
+{% endblock %}
